@@ -38,4 +38,22 @@ describe("branchNameCreator", () => {
 			'ADECCOCDX-928-"Buzzwords"-Feature-(all-brands,-all-landingpages)'
 		equal(branchName, expected)
 	})
+
+	it("uses the configured divider for ampersands and adjacent spaces", () => {
+		const branchName = branchNameCreator({
+			...mockData,
+			title: "R&D & QA",
+			charReplacerValue: "_",
+		})
+		equal(branchName, "ADECCOCDX-928-R_D_QA")
+	})
+
+	it("removes ampersands when the divider is empty", () => {
+		const branchName = branchNameCreator({
+			...mockData,
+			title: "R&D",
+			charReplacerValue: "",
+		})
+		equal(branchName, "ADECCOCDX-928-RD")
+	})
 })

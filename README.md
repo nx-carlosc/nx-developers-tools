@@ -17,7 +17,7 @@ Automatically generate a git branch name from the Jira ticket open in your curre
 - Works on Atlassian Cloud (board view, modal view) and legacy Jira
 - Define a branch name template using `$0` (type), `$1` (project), `$2` (ticket), `$3` (title) — e.g. `$0/$2-$3`
 - Select the branch type (`feat`, `fix`, `chore`, …) from a dropdown; add or remove custom types, saved across sessions
-- Set a single divider character to replace spaces and invalid git characters (e.g. `-`)
+- Set a single divider character to replace spaces, ampersands and invalid Git characters. With `-` as the divider, `R&D & QA` becomes `R-D-QA`. Leave the divider blank to get `RDQA`.
 - Template, divider and selected type are saved per Jira project
 - Edit the generated branch name inline before copying
 - Click the copy icon to copy to clipboard

@@ -69,7 +69,7 @@ async function fillBranchCreator() {
 	if (project) {
 		const projectValues = stored[STORED_BRANCH_VALUES] || {}
 		branchInputValue = projectValues[project]?.branchInputValue || branchInputValue
-		charReplacerValue = projectValues[project]?.charReplacerValue || charReplacerValue
+		charReplacerValue = (projectValues[project]?.charReplacerValue || charReplacerValue).replace(BRANCH_REGEXP, "")
 		typeValue = projectValues[project]?.typeValue || allTypes[0]
 		$("#branchInput").value = branchInputValue
 		$("#charReplacer").value = charReplacerValue
